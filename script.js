@@ -49,6 +49,12 @@ function processRestaurants(list) {
   return newArray;
 }
 
+function showDataInConsole(data){
+  console.clear();
+  console.log("Weapons data list:");
+  console.table(data);  
+}
+
 
 
 async function mainEvent(){
@@ -57,10 +63,21 @@ async function mainEvent(){
     let agents=arrayFromJson;
   console.log(agents.data);
   console.log("the list will start here:");
+  
+  let names=[];
+  let fireRate=[];
   for(let agent of agents.data){
     console.log(agent.displayName);
     console.log(agent.weaponStats.fireRate);
+    names.push(agent.displayName);
+    fireRate.push(agent.weaponStats.fireRate);
+  
   }
+  console.log("namesArray:"+names);
+  console.log("fireRate:"+names);
+  
+  
+  
     
 }
 
