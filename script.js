@@ -60,21 +60,21 @@ function showDataInConsole(data){
 async function mainEvent(){
     const results = await fetch('https://valorant-api.com/v1/weapons');
     const arrayFromJson = await results.json(); // convert it to JSON
-    let agents=await Promise.(llarrayFromJson)
+    let agents=arrayFromJson;
   console.log(agents.data);
   console.log("the list will start here:");
   
-  let names=[];
-  let fireRate=[];
-  for(let agent of agents.data){
+  const valorantPromises=agents.map(async (id));
+//   for(let agent of agents.data){
     
-    console.log(agent.displayName);
-    console.log(agent.weaponStats.fireRate);
-    // names.push(agent.displayName);
+//     console.log(agent.displayName);
+//     // console.log(agent.weaponStats.fireRate);
+//     names.push(agent.displayName);
   
-  }
-  // console.log("namesArray:"+names);
-  
+//   }
+//   console.log("namesArray:"+names);
+//   showDataInConsole(names);
+  showDataInConsole(agents.data);
   
   
     
