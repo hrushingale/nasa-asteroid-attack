@@ -50,20 +50,36 @@ function processRestaurants(list) {
 }
 
 function showDataInConsole(data){
-  console.clear();
+  // console.clear();
   console.log("Weapons array list:");
   console.log(data);
   console.log("Weapons table:");
   console.table(data);  
 }
-function showDataOnPage(data){
-  const targetArea=document.querySelector("#data");
-  targetArea.innerHTML="";
-  targetArea.innerHTML+=data;
-}
+
 
 function showChart(data){
+    const context = document.querySelector('#data');
+    new Chart(context, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: '# of Votes',
+        data: [12, 19, 3, 5, 2, 3],
+        borderWidth: 1
+      }]
+    },
+    options: {
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+  });
   
+
 }
 
 
@@ -78,13 +94,17 @@ async function mainEvent(){
   const arrayFromJson=await results.json();
   let agents=arrayFromJson;
   let filterAgents=[];
+  let weapons=[];
+  let fireRate=[];
   for(let agent of agents.data){
-    
+    weapons.push(agent.displayName);
+    fireRate.push(agent.weaponStats?.fireRate);
      filterAgents.push({name:agent.displayName, rateFire:agent.weaponStats?.fireRate});
   }
+  console.log(weapons);
+  console.log(fireRate);
   
-  showDataInConsole(filterAgents);
-  showDataOnPage("appa tappa rappa");
+  // showDataInConsole(filterAgents);
   
   
   
