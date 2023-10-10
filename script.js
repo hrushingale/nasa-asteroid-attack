@@ -69,7 +69,19 @@ async function mainEvent(){
 //   showDataInConsole(agents.data);
   
   const apiUrl='https://valorant-api.com/v1/weapons';
-  const valorantWeaponPromises=
+  const results=await fetch(apiUrl);
+  const arrayFromJson=await results.json();
+  let agents=arrayFromJson;
+  let filterAgents=[];
+  for(let agent of agents.data){
+    
+      
+    console.log(agent.displayName);
+    
+    filterAgents.push({name:agent.displayName, rateFire:10});
+  }
+  console.log(filterAgents);
+  console.table(filterAgents);
   
   
     
