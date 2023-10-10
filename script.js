@@ -56,6 +56,15 @@ function showDataInConsole(data){
   console.log("Weapons table:");
   console.table(data);  
 }
+function showDataOnPage(data){
+  const targetArea=document.querySelector("#data");
+  targetArea.innerHTML="";
+  targetArea.innerHTML+=data;
+}
+
+function showChart(data){
+  
+}
 
 
 
@@ -75,6 +84,7 @@ async function mainEvent(){
   }
   
   showDataInConsole(filterAgents);
+  showDataOnPage("appa tappa rappa");
   
   
   
