@@ -19,6 +19,48 @@ if (btn) { // Detect clicks on the button
 }
 
 
+function injectHTML(list) {
+  console.log('fired injectHTML');
+  const target = document.querySelector('#data');
+  target.innerHTML = '';
+  list.forEach((item) => {
+    const str = `<li>${item.name} </li>`;
+    target.innerHTML += str;
+  });
+}
+function getRandomIntInclusive(min, max) {
+  const min2 = Math.ceil(min);
+  const max2 = Math.floor(max);
+  return Math.floor(Math.random() * (max2 - min2 + 1) + min2);
+}
+
+function processRestaurants(list) {
+  /* This method does not guarantee uniqueness, but it is about as simple to follow as is possible */
+  if(!list) {
+    console.log("Missing list")
+    return
+  }
+  console.log('fired restaurants list');
+  const range = [...Array(15).keys()];
+  const newArray = range.map((m) => {
+    const index = getRandomIntInclusive(0, list.length);
+    return list[index];
+  });
+  return newArray;
+}
+
+async function mainEvent(){
+    const results = await fetch('https://data.princegeorgescountymd.gov/resource/umjn-t2iz.json');
+    const arrayFromJson = await results.json(); // convert it to JSON
+  console.log(arrayFromJson);
+}
+
+mainEvent();
+
+
+
+
+
 // ----- GLITCH STARTER PROJECT HELPER CODE -----
 
 // Open file when the link in the preview is clicked
