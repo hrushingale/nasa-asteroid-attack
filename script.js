@@ -50,9 +50,9 @@ function processRestaurants(list) {
 }
 
 async function mainEvent(){
-    const results = await fetch('https://data.princegeorgescountymd.gov/resource/umjn-t2iz.json');
+    const results = await fetch('https://valorant-api.com/v1/agents');
     const arrayFromJson = await results.json(); // convert it to JSON
-  console.log(arrayFromJson);
+  console.table(arrayFromJson.displayName);
 }
 
 mainEvent();
