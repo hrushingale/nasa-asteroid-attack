@@ -60,13 +60,14 @@ function showDataInConsole(data){
 async function mainEvent(){
     const results = await fetch('https://valorant-api.com/v1/weapons');
     const arrayFromJson = await results.json(); // convert it to JSON
-    let agents=arrayFromJson;
+    let agents=await Promise.(llarrayFromJson)
   console.log(agents.data);
   console.log("the list will start here:");
   
   let names=[];
   let fireRate=[];
   for(let agent of agents.data){
+    
     console.log(agent.displayName);
     console.log(agent.weaponStats.fireRate);
     // names.push(agent.displayName);
