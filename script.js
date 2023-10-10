@@ -58,15 +58,16 @@ function showDataInConsole(data){
 }
 
 
-function showChart(data){
+function showChart(labels,data){
+  
     const context = document.querySelector('#data');
     new Chart(context, {
     type: 'bar',
     data: {
       labels: labels,
       datasets: [{
-        label: '# of Votes',
-        data: [12, 19, 3, 5, 2, 3],
+        label: 'Fire Rate',
+        data: data,
         borderWidth: 1
       }]
     },
@@ -101,10 +102,12 @@ async function mainEvent(){
     fireRate.push(agent.weaponStats?.fireRate);
      filterAgents.push({name:agent.displayName, rateFire:agent.weaponStats?.fireRate});
   }
-  console.log(weapons);
-  console.log(fireRate);
+  // console.log(weapons);
+  // console.log(fireRate);
   
-  // showDataInConsole(filterAgents);
+  showDataInConsole(filterAgents);
+  showChart(weapons,fireRate);
+  
   
   
   
