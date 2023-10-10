@@ -52,7 +52,13 @@ function processRestaurants(list) {
 async function mainEvent(){
     const results = await fetch('https://valorant-api.com/v1/agents');
     const arrayFromJson = await results.json(); // convert it to JSON
-  console.table(arrayFromJson.displayName);
+    let agents=arrayFromJson;
+  console.log(agents.data);
+  console.log("the list will start here:");
+  for(let agent of agents.data){
+    console.log(agent.displayName);
+  }
+    
 }
 
 mainEvent();
