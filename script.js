@@ -51,22 +51,18 @@ function processRestaurants(list) {
 
 function showDataInConsole(data){
   console.clear();
-  console.log("Weapons data list:");
+  console.log("Weapons array list:");
+  console.log(data);
+  console.log("Weapons table:");
   console.table(data);  
 }
 
 
 
 async function mainEvent(){
-//     const results = await fetch('https://valorant-api.com/v1/weapons');
-//     const arrayFromJson = await results.json(); // convert it to JSON
-//     let agents=arrayFromJson;
-//   // console.log(agents.data);
-//   console.log("the list will start here:");
-  
+
    
 
-//   showDataInConsole(agents.data);
   
   const apiUrl='https://valorant-api.com/v1/weapons';
   const results=await fetch(apiUrl);
@@ -75,13 +71,11 @@ async function mainEvent(){
   let filterAgents=[];
   for(let agent of agents.data){
     
-      
-    console.log(agent.displayName);
-    
-    filterAgents.push({name:agent.displayName, rateFire:10});
+     filterAgents.push({name:agent.displayName, rateFire:agent.weaponStats?.fireRate});
   }
-  console.log(filterAgents);
-  console.table(filterAgents);
+  
+  showDataInConsole(filterAgents);
+  
   
   
     
