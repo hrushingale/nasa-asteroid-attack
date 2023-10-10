@@ -69,12 +69,10 @@ async function mainEvent(){
   for(let agent of agents.data){
     console.log(agent.displayName);
     console.log(agent.weaponStats.fireRate);
-    names.push(agent.displayName);
-    fireRate.push(agent.weaponStats.fireRate);
+    // names.push(agent.displayName);
   
   }
-  console.log("namesArray:"+names);
-  console.log("fireRate:"+names);
+  // console.log("namesArray:"+names);
   
   
   
