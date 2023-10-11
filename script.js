@@ -62,7 +62,9 @@ async function mainEvent(){
    
 
   const API_KEY='q2xUGLYmDe9zrDTru4ZEbOng9keQpnoTqCG97WKk';
-  const apiUrl=`https://api.nasa.gov/neo/rest/v1/neo/browse?api_key=${API_KEY}`;
+  const START_DATE='2023-10-10';
+  const END_DATE='2023-10-10';
+  const apiUrl=`https://api.nasa.gov/neo/rest/v1/feed?start_date=${START_DATE}&end_date=${END_DATE}&api_key=${API_KEY}`;
   const results=await fetch(apiUrl);
   const arrayFromJson=await results.json();
   console.log(arrayFromJson.near_earth_objects);
