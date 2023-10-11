@@ -20,45 +20,58 @@ function showDataInConsole(data){
 }
 
 
-function showBubbleChart(data){
+function showBubbleChart(originalData){
+  
+//   const data = [
+//     { x: "A", y: 5, r: 10 }, // x: Label for the X-axis, y: Value for the Y-axis, r: Radius of the bubble
+//     { x: "B", y: 7, r: 15 },
+//     { x: "C", y: 3, r: 8 },
+//     { x: "D", y: 10, r: 20 },
+//     { x: "E", y: 6, r: 12 },
+// ];
+  const data = originalData.map(element=>{x:originalData.name,y:originalData.brightness_magnitude});
+const labels = data.map(item => item.x);
+const values = data.map(item => item.y);
+const radii = data.map(item => item.r);
   const Chart = window.Chart;
   
   
-  const labels=data.map(function(element){
-    return element.name;
-  });
-  console.log("Bubble Labels:"+labels);
-  const brightnessData=data.map(function(element){
-    return element.brightness_magnitude;
-  });
+  
+  // const labels=data.map(function(element){
+  //   return element.name;
+  // });
+  // console.log("Bubble Labels:"+labels);
+  // const brightnessData=data.map(function(element){
+  //   return element.brightness_magnitude;
+  // });
     const context = document.querySelector('#brightnessData');
-    new Chart(context, {
-    type: 'scatter',
-    data: {
-        labels: labels,
-        datasets: [{
-            label: 'Scatter Chart',
-            data: brightnessData,
-            backgroundColor: 'blue', // Point color
-        }]
-    },
-      options: {
-        scales: {
-            x: {
-                type: 'category', // Use categories for X-axis
-                title: {
-                    display: true,
-                    text: 'X-axis Labels',
-                }
-            },
-            y: {
-                title: {
-                    display: true,
-                    text: 'Y-axis Values',
+    const bubbleChart = new Chart(context, {
+        type: 'bubble',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Bubble Chart',
+                data: data,
+                backgroundColor: 'rgba(75, 192, 192, 0.6)', // Bubble color
+            }]
+        },
+        options: {
+            scales: {
+                x: {
+                    type: 'category', // Use categories for X-axis
+                    title: {
+                        display: true,
+                        text: 'X-axis Labels',
+                    }
+                },
+                y: {
+                    title: {
+                        display: true,
+                        text: 'Y-axis Values',
+                    }
                 }
             }
         }
-    }
   });
   
 
