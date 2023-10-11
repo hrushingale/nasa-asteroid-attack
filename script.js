@@ -60,19 +60,26 @@ function showChart(labels,data){
 async function mainEvent(){
 
    
-  let filterData=[];
+  
   const API_KEY='q2xUGLYmDe9zrDTru4ZEbOng9keQpnoTqCG97WKk';
   const START_DATE='2023-10-10';
   const END_DATE='2023-10-10';
   const apiUrl=`https://api.nasa.gov/neo/rest/v1/feed?start_date=${START_DATE}&end_date=${END_DATE}&api_key=${API_KEY}`;
   const results=await fetch(apiUrl);
   const arrayFromJson=await results.json();
-  
-  console.log();
-  
-  // for(let object of nearEarthObjects){
-  //   console.log(object);
-  // }
+  let nearEarthObjects=arrayFromJson.near_earth_objects[START_DATE];
+  let filteredData=[]; 
+  //object.name, object.absolute_magnitude_h, 
+  //object.close_approach_data[0].relative_velocity.miles_per_hour
+  //object.close_approach_data[0].close_approach_date_full
+  //object.is_potentially_hazardous_asteroid
+  //object.is_sentry_object
+  //object.estimated_diameter.miles.estimated_diameter_min
+  //object.estimated_diameter.miles.estimated_diameter_max
+
+  for(let object of nearEarthObjects){
+    console.log(object);
+  }
   
   
     
