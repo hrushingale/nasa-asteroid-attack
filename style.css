@@ -46,7 +46,38 @@ to this section's matching END comment to see page-specific styles.
   src: url("https://cdn.glitch.me/605e2a51-d45f-4d87-a285-9410ad350515%2FHKGrotesk-Bold.otf?v=1603136323437")
     format("opentype");
 }
+ .navbar {
+            background-color: #000000;
+            padding: 10px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
 
+        .navbar ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        .navbar li {
+            display: inline;
+            margin: 0 20px;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+
+        .navbar a:hover {
+            color: #ffd700; /* Change color on hover */
+        }
 /* Our remix on glitch button */
 .btn--remix {
   font-family: HK Grotesk;
@@ -81,7 +112,7 @@ to this section's matching END comment to see page-specific styles.
   padding: 1rem 0 0.75rem 0;
   width: 100%;
   flex-wrap: wrap;
-  border-top: 4px solid #fff;
+  border-top: 4px solid #ffffff;
 }
 
 .footer a:not(.btn--remix):link,
@@ -111,40 +142,12 @@ END Glitch hello-app default styles
 ******************************************************************************/
 
 
- .navbar {
-            background-color: #000000;
-            padding: 10px 0;
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-        }
 
-        .navbar ul {
-            list-style-type: none;
-            margin: 0;
-            padding: 0;
-            text-align: center;
-        }
-
-        .navbar li {
-            display: inline;
-            margin: 0 20px;
-        }
-
-        .navbar a {
-            text-decoration: none;
-            color: #ffffff;
-            font-weight: bold;
-            font-size: 18px;
-            transition: color 0.3s;
-        }
-
-        .navbar a:hover {
-            color: #ffd700; /* Change color on hover */
-        }
 
 body {
+  margin: 0px;
+      display: flex;
+
   font-family: HK Grotesk;
   background-color: var(--color-bg);
 }
@@ -171,7 +174,6 @@ body {
   font-weight: bold;
   font-size: 100px;
   line-height: 105%;
-  margin: 0;
 }
 
 /* Very light scaling for our illustration */
