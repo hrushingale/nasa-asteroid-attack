@@ -80,12 +80,10 @@ async function mainEvent(){
     {
       name:object.name,
       brightness_magnitude:object.absolute_magnitude_h,
-      isHazardous:object.is_potentially_hazardous_asteroid,
-      isSentry:object.is_sentry_object,
       minDiamater:object.estimated_diameter.miles.estimated_diameter_min,
       maxDiameter:object.estimated_diameter.miles.estimated_diameter_max,
       relativeVelocity: object.close_approach_data[0].relative_velocity.miles_per_hour,
-      approachDate: object.close_approach_data[0].close_approach_date_full
+      approachTime: object.close_approach_data[0].close_approach_date_full.split(" ").pop()
       
       
     }
