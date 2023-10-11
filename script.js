@@ -20,14 +20,15 @@ function showDataInConsole(data){
 }
 
 
-function showChart(labels,data){
+function showBubbleChart(data){
   const Chart = window.Chart;
+  
 
     const context = document.querySelector('#data');
     new Chart(context, {
     type: 'bar',
     data: {
-      labels: labels,
+      labels: data.brightness_magnitude,
       datasets: [{
          backgroundColor: [
           "#f38b4a",
@@ -36,7 +37,7 @@ function showChart(labels,data){
           // "#6970d5" 
         ],
         label: 'Fire Rate',
-        data: data,
+        data: [10,20,30],
         borderWidth: 1
       }]
     },
@@ -44,7 +45,6 @@ function showChart(labels,data){
       scales: {
         y: {
           beginAtZero: true,
-          max:20,
         }
       }
     }
@@ -67,6 +67,9 @@ async function mainEvent(){
   const arrayFromJson=await results.json();
   let nearEarthObjects=arrayFromJson.near_earth_objects[START_DATE];
   let filteredData=[]; 
+  let namesData=[];
+  let brightnessData=[];
+  
   //object.name, object.absolute_magnitude_h, 
   //object.close_approach_data[0].relative_velocity.miles_per_hour
   //object.close_approach_data[0].close_approach_date_full
@@ -91,6 +94,7 @@ async function mainEvent(){
     );
   }
   showDataInConsole(filteredData);
+  showBubbleChart(filteredData);
   
   
     
