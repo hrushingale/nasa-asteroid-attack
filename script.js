@@ -15,9 +15,7 @@ Make the "Click me!" button move when the visitor clicks it:
 
 function showDataInConsole(data){
   // console.clear();
-  console.log("Weapons array list:");
   console.log(data);
-  console.log("Weapons table:");
   console.table(data);  
 }
 
@@ -78,8 +76,21 @@ async function mainEvent(){
   //object.estimated_diameter.miles.estimated_diameter_max
 
   for(let object of nearEarthObjects){
-    console.log(object);
+    filteredData.push(
+    {
+      name:object.name,
+      brightness_magnitude:object.absolute_magnitude_h,
+      isHazardous:object.is_potentially_hazardous_asteroid,
+      isSentry:object.is_sentry_object,
+      minDiamater:object.estimated_diameter.miles.estimated_diameter_min,
+      maxDiameter:object.estimated_diameter.miles.estimated_diameter_max
+      
+      
+    }
+    
+    );
   }
+  showDataInConsole(filteredData);
   
   
     
