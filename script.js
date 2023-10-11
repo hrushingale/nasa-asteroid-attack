@@ -29,8 +29,13 @@ function showBubbleChart(originalData){
 //     { x: "D", y: 10, r: 20 },
 //     { x: "E", y: 6, r: 12 },
 // ];
-  const data = originalData.map(element=>{x:originalData.name,y:originalData.brightness_magnitude});
-const labels = data.map(item => item.x);
+  const data = originalData.map(function(element){
+    return {x: element.name, y: element.brightness_magnitude, r:element.maxDiameter}
+  });
+                                
+console.log(data);
+  
+  const labels = data.map(item => item.x);
 const values = data.map(item => item.y);
 const radii = data.map(item => item.r);
   const Chart = window.Chart;
