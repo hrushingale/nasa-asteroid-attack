@@ -25,24 +25,41 @@ function showBubbleChart(data){
   
   
   const labels=data.map(function(element){
-    return element.name,element.brightness_magnitude;
+    return element.name;
   });
   console.log("Bubble Labels:"+labels);
   const brightnessData=data.map(function(element){
     return element.brightness_magnitude;
   });
     const context = document.querySelector('#brightnessData');
-  //   new Chart(context, {
-  //   type: 'bubble',
-  //   data: modData,
-  //   options: {
-  //     scales: {
-  //       y: {
-  //         beginAtZero: true,
-  //       }
-  //     }
-  //   }
-  // });
+    new Chart(context, {
+    type: 'scatter',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Scatter Chart',
+            data: brightnessData,
+            backgroundColor: 'blue', // Point color
+        }]
+    },
+      options: {
+        scales: {
+            x: {
+                type: 'category', // Use categories for X-axis
+                title: {
+                    display: true,
+                    text: 'X-axis Labels',
+                }
+            },
+            y: {
+                title: {
+                    display: true,
+                    text: 'Y-axis Values',
+                }
+            }
+        }
+    }
+  });
   
 
 }
