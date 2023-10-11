@@ -30,7 +30,7 @@ function showBubbleChart(originalData){
 //     { x: "E", y: 6, r: 12 },
 // ];
   const data = originalData.map(function(element){
-    return {x: element.name, y: element.brightness_magnitude, r:element.maxDiameter}
+    return {x: element.name, y: element.brightness_magnitude, r:element.maxDiameter*100};
   });
                                 
 console.log(data);
@@ -57,7 +57,7 @@ const radii = data.map(item => item.r);
             datasets: [{
                 label: 'Bubble Chart',
                 data: data,
-                backgroundColor: 'rgba(75, 192, 192, 0.6)', // Bubble color
+                backgroundColor: '#F8F87C', // Bubble color
             }]
         },
         options: {
@@ -66,13 +66,13 @@ const radii = data.map(item => item.r);
                     type: 'category', // Use categories for X-axis
                     title: {
                         display: true,
-                        text: 'X-axis Labels',
+                        text: 'Asteroid Name',
                     }
                 },
                 y: {
                     title: {
                         display: true,
-                        text: 'Y-axis Values',
+                        text: 'Absolute Magnitude',
                     }
                 }
             }
@@ -105,6 +105,7 @@ async function mainEvent(){
   //object.is_sentry_object
   //object.estimated_diameter.miles.estimated_diameter_min
   //object.estimated_diameter.miles.estimated_diameter_max
+  console.log(nearEarthObjects);
 
   for(let object of nearEarthObjects){
     filteredData.push(
