@@ -23,12 +23,19 @@ function showDataInConsole(data){
 function showBubbleChart(data){
   const Chart = window.Chart;
   
-
-    const context = document.querySelector('#data');
+  
+  const labels=data.map(function(element){
+    return element.name;
+  });
+  console.log("Bubble Labels:"+labels);
+  const brightnessData=data.map(function(element){
+    return element.brightness_magnitude;
+  });
+    const context = document.querySelector('#brightnessData');
     new Chart(context, {
-    type: 'bar',
+    type: 'bubble',
     data: {
-      labels: data.brightness_magnitude,
+      labels: labels,
       datasets: [{
          backgroundColor: [
           "#f38b4a",
@@ -37,7 +44,7 @@ function showBubbleChart(data){
           // "#6970d5" 
         ],
         label: 'Fire Rate',
-        data: [10,20,30],
+        data: brightnessData,
         borderWidth: 1
       }]
     },
@@ -67,8 +74,7 @@ async function mainEvent(){
   const arrayFromJson=await results.json();
   let nearEarthObjects=arrayFromJson.near_earth_objects[START_DATE];
   let filteredData=[]; 
-  let namesData=[];
-  let brightnessData=[];
+
   
   //object.name, object.absolute_magnitude_h, 
   //object.close_approach_data[0].relative_velocity.miles_per_hour
