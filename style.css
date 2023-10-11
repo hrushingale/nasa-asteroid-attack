@@ -149,6 +149,7 @@ body {
   display: flex;
   align-items:center;
   font-family: HK Grotesk;
+  justify-content:center;
   background-color: var(--color-bg);
 }
 
