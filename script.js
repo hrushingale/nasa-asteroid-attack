@@ -30,17 +30,17 @@ function showBubbleChart(originalData){
 //     { x: "E", y: 6, r: 12 },
 // ];
   const data = originalData.map(function(element){
-    return {x: element.name, y: element.brightness_magnitude, r:element.maxDiameter*100};
+    return {x: element.name, y: element.maxDiameter, r:element.maxDiameter*100};
   });
                                 
 console.log(data);
-  
+
   const labels = data.map(item => item.x);
-const values = data.map(item => item.y);
-const radii = data.map(item => item.r);
+  const values = data.map(item => item.y);
+  const radii = data.map(item => item.r);
   const Chart = window.Chart;
-  
-  
+  const labelsWithSpacing = labels.map(label => ' ' + label + ' ');
+
   
   // const labels=data.map(function(element){
   //   return element.name;
@@ -49,11 +49,11 @@ const radii = data.map(item => item.r);
   // const brightnessData=data.map(function(element){
   //   return element.brightness_magnitude;
   // });
-    const context = document.querySelector('#brightnessData');
+    const context = document.querySelector('#asteroidSize');
     const bubbleChart = new Chart(context, {
         type: 'bubble',
         data: {
-            labels: labels,
+            labels: labelsWithSpacing,
             datasets: [{
                 label: 'Bubble Chart',
                 data: data,
@@ -63,6 +63,7 @@ const radii = data.map(item => item.r);
         options: {
             scales: {
                 x: {
+                  
                     type: 'category', // Use categories for X-axis
                     title: {
                         display: true,
@@ -70,9 +71,11 @@ const radii = data.map(item => item.r);
                     }
                 },
                 y: {
+                    min:0,
+                    max:1,
                     title: {
                         display: true,
-                        text: 'Absolute Magnitude',
+                        text: 'Max Diameter (miles)',
                     }
                 }
             }
