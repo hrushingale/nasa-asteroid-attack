@@ -39,7 +39,6 @@ console.log(data);
   const values = data.map(item => item.y);
   const radii = data.map(item => item.r);
   const Chart = window.Chart;
-  const labelsWithSpacing = labels.map(label => ' ' + label + ' ');
 
   
   // const labels=data.map(function(element){
@@ -53,7 +52,7 @@ console.log(data);
     const bubbleChart = new Chart(context, {
         type: 'bubble',
         data: {
-            labels: labelsWithSpacing,
+            labels: labels,
             datasets: [{
                 label: 'Bubble Chart',
                 data: data,
@@ -61,8 +60,10 @@ console.log(data);
             }]
         },
         options: {
+           
             scales: {
                 x: {
+                   
                   
                     type: 'category', // Use categories for X-axis
                     title: {
@@ -71,12 +72,13 @@ console.log(data);
                     }
                 },
                 y: {
-                    min:0,
-                    max:1,
+                  
                     title: {
                         display: true,
                         text: 'Max Diameter (miles)',
-                    }
+                    },
+                  
+                  
                 }
             }
         }
