@@ -61,24 +61,11 @@ async function mainEvent(){
 
    
 
-  
-  const apiUrl='https://valorant-api.com/v1/weapons';
+  const API_KEY='q2xUGLYmDe9zrDTru4ZEbOng9keQpnoTqCG97WKk';
+  const apiUrl=`https://api.nasa.gov/neo/rest/v1/neo/browse?api_key=${API_KEY}`;
   const results=await fetch(apiUrl);
   const arrayFromJson=await results.json();
-  let agents=arrayFromJson;
-  let filterAgents=[];
-  let weapons=[];
-  let fireRate=[];
-  for(let agent of agents.data){
-    weapons.push(agent.displayName);
-    fireRate.push(agent.weaponStats?.fireRate);
-     filterAgents.push({name:agent.displayName, rateFire:agent.weaponStats?.fireRate});
-  }
-  // console.log(weapons);
-  // console.log(fireRate);
-  
-  showDataInConsole(filterAgents);
-  showChart(weapons,fireRate);
+  console.log(arrayFromJson.near_earth_objects);
   
   
   
