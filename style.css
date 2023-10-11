@@ -146,8 +146,8 @@ END Glitch hello-app default styles
 
 body {
   margin: 0px;
-      display: flex;
-
+  display: flex;
+  align-items:center;
   font-family: HK Grotesk;
   background-color: var(--color-bg);
 }
