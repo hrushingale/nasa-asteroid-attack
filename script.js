@@ -25,37 +25,24 @@ function showBubbleChart(data){
   
   
   const labels=data.map(function(element){
-    return element.name;
+    return element.name,element.brightness_magnitude;
   });
   console.log("Bubble Labels:"+labels);
   const brightnessData=data.map(function(element){
     return element.brightness_magnitude;
   });
     const context = document.querySelector('#brightnessData');
-    new Chart(context, {
-    type: 'bubble',
-    data: {
-      labels: labels,
-      datasets: [{
-         backgroundColor: [
-          "#f38b4a",
-          // "#56d798",
-          // "#ff8397",
-          // "#6970d5" 
-        ],
-        label: 'Fire Rate',
-        data: brightnessData,
-        borderWidth: 1
-      }]
-    },
-    options: {
-      scales: {
-        y: {
-          beginAtZero: true,
-        }
-      }
-    }
-  });
+  //   new Chart(context, {
+  //   type: 'bubble',
+  //   data: modData,
+  //   options: {
+  //     scales: {
+  //       y: {
+  //         beginAtZero: true,
+  //       }
+  //     }
+  //   }
+  // });
   
 
 }
