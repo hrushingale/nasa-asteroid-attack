@@ -64,6 +64,7 @@ console.log(data);
             scales: {
                 x: {
                    
+                  offset: true,
                   
                     type: 'category', // Use categories for X-axis
                     title: {
@@ -72,6 +73,9 @@ console.log(data);
                     }
                 },
                 y: {
+                                    offset: true,
+
+                  max:1,
                   
                     title: {
                         display: true,
