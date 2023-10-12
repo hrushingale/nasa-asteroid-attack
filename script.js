@@ -278,19 +278,21 @@ function showPolarAreaChart(originalData){
 
                 label: 'Brightness of Asteroid',
                 data: values,
-                backgroundColor: '#ffd700', // Bubble color
+                backgroundColor: values.map(function(color){
+                  return '#ffd700'
+                }), // Bubble color
             }]
         },
         options: {
           r: {
-        pointLabels: {
-          display: true,
-          centerPointLabels: true,
-          font: {
-            size: 18
-          }
-        }
-      },
+            pointLabels: {
+              display: true,
+              centerPointLabels: true,
+              font: {
+                size: 18
+              }
+            }
+          },
           
             plugins: {
               tooltip:{
@@ -299,7 +301,7 @@ function showPolarAreaChart(originalData){
                 titleColor: 'white',
                 callbacks: {
                   label: function(item){
-                   return item.parsed.x.toFixed(2);
+                   console.log(item);
                   },
               },
                 
@@ -318,61 +320,61 @@ function showPolarAreaChart(originalData){
             }
         },
            
-            scales: {
-                x: {
-                  grid: {
-                    color: 'red',
-                    borderColor: 'green'
-                  },
-                  offset: true,
-                  ticks:{
-                    color:'white',
-                    font: {
-                          size: 14,
-                        family: 'Gabarito'
-                      },
-                  },
-                    // type: 'category', // Use categories for X-axis
-                    title: {
-                        display: true,
-                        text: 'Speed (mi/hr)',
-                      color:'white',
-                      font: {
-                          size: 14,
-                        family: 'Gabarito'
-                      },
-                    },
+//             scales: {
+//                 x: {
+//                   // grid: {
+//                   //   color: 'red',
+//                   //   borderColor: 'green'
+//                   // },
+//                   // offset: true,
+//                   // ticks:{
+//                   //   color:'white',
+//                   //   font: {
+//                   //         size: 14,
+//                   //       family: 'Gabarito'
+//                   //     },
+//                   // },
+//                     // type: 'category', // Use categories for X-axis
+//                     title: {
+//                         display: false,
+//                         text: 'Speed (mi/hr)',
+//                       color:'white',
+//                       font: {
+//                           size: 14,
+//                         family: 'Gabarito'
+//                       },
+//                     },
                   
-                },
-                y: {
+//                 },
+//                 y: {
                   
-                  offset: true,
-                  grid: {
-                    color: 'red',
-                    borderColor: 'green'
-                  },
-                  ticks:{
-                    color:'white',
+//                   offset: false,
+// //                   grid: {
+// //                     color: 'red',
+// //                     borderColor: 'green'
+// //                   },
+// //                   ticks:{
+// //                     color:'white',
                     
-                    font: {
-                          size: 14,
-                        family: 'Gabarito'
-                      },
-                  },
+// //                     font: {
+// //                           size: 14,
+// //                         family: 'Gabarito'
+// //                       },
+// //                   },
                   
-                    title: {
-                      color:'white',
-                        display: true,
-                        text: 'Asteroid Name',
-                        font: {
-                          size: 14,
-                        family: 'Gabarito'
-                      },
-                    },
+//                     title: {
+//                       color:'white',
+//                         display: true,
+//                         text: 'Asteroid Name',
+//                         font: {
+//                           size: 14,
+//                         family: 'Gabarito'
+//                       },
+//                     },
                   
                   
-                }
-            }
+//                 }
+//             }
         },
       color:'white',
   });
