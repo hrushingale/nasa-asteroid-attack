@@ -44,15 +44,25 @@ console.log(data);
             datasets: [{
                 label: 'Size of Asteroid',
                 data: data,
-                backgroundColor: '#F8F87C', // Bubble color
+                backgroundColor: '#ffd700', // Bubble color
             }]
         },
         options: {
           
             plugins: {
               tooltip:{
-            backgroundColor: '#F8F87C'
-          },
+                backgroundColor: '#000000',
+                titleFont: 'Gabarito',
+                titleColor: 'white',
+                callbacks: {
+                  label: function(item){
+                    console.log("this");
+                  console.log(item.formattedValue);
+                  },
+              },
+                
+                
+              },
             legend: {
                 labels: {
                   
