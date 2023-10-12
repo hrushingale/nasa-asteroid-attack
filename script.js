@@ -20,6 +20,8 @@ function showDataInConsole(data){
 }
 
 const Chart = window.Chart;
+
+
 function injectHTML(list) {
   console.log('fired injectHTML');
   const target = document.querySelector('#timings');
@@ -28,6 +30,20 @@ function injectHTML(list) {
     const str = `<li>${item.x} </li>`;
     target.innerHTML += str;
   });
+  
+  
+  
+  const targetNew = document.querySelector('#time-logs');
+  targetNew.innerHTML = '';
+  list.forEach((item) => {
+    
+    
+    let d=new Date(0);
+    d.setUTCSeconds(item.y);
+    const str = `<li>${d.getHours()} </li>`;
+    target.innerHTML += str;
+  });
+  
 }
 
 function showBubbleChart(originalData){

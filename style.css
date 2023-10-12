@@ -234,6 +234,20 @@ body {
 
  
 }
+#time-logs{
+   
+  width:100%;
+  
+  display:flex;
+    justify-content:space-between;
+}
+
+#time-logs li{
+  color:#ffd700;
+  list-style-type: none;
+  display: inline-block;
+}
+
 #timings{
    
   width:100%;
