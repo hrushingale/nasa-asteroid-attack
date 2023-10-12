@@ -28,7 +28,7 @@ function showBubbleChart(originalData){
     return {x: element.name, y: element.maxDiameter, r:element.maxDiameter*100};
   });
                                 
-console.log(data);
+// console.log(data);
 
   const labels = data.map(item => item.x);
   const values = data.map(item => item.y);
@@ -142,14 +142,12 @@ function showBarChart(originalData){
   });
   const labels = data.map(item => item.x);
   const values = data.map(item => item.y.toFixed(2));
-  console.log(labels);
-  console.log(values);
+  // console.log(labels);
+  // console.log(values);
       const context = document.querySelector('#asteroidSpeed');
 
   
-//   const barChart=new Chart(context,{
-    
-//   });
+
   
   const barChart = new Chart(context, {
         type: 'bar',
@@ -259,9 +257,125 @@ function showBarChart(originalData){
 }
 function showPolarAreaChart(originalData){
   const data = originalData.map(function(element){
-    return {x: element.name, y: element.absolute_magnitude_h};
+    return {x: element.name, y: element.brightness_magnitude};
   });
   console.log(data);
+   const context = document.querySelector('#asteroidBrightness');
+
+   const labels = data.map(item => item.x);
+  const values = data.map(item => item.y);
+
+  
+  const polarAreaChart = new Chart(context, {
+        type: 'polarArea',
+      
+        data: {
+            labels: labels,
+          
+            datasets: [{           
+             
+                
+
+                label: 'Brightness of Asteroid',
+                data: values,
+                backgroundColor: '#ffd700', // Bubble color
+            }]
+        },
+        options: {
+          r: {
+        pointLabels: {
+          display: true,
+          centerPointLabels: true,
+          font: {
+            size: 18
+          }
+        }
+      },
+          
+            plugins: {
+              tooltip:{
+                backgroundColor: '#000000',
+                titleFont: 'Gabarito',
+                titleColor: 'white',
+                callbacks: {
+                  label: function(item){
+                   return item.parsed.x.toFixed(2);
+                  },
+              },
+                
+                
+              },
+            legend: {
+                labels: {
+                  
+                    color: "white",
+                    // This more specific font property overrides the global property
+                    font: {
+                        size: 14,
+                      family: 'Gabarito'
+                    },
+                }
+            }
+        },
+           
+            scales: {
+                x: {
+                  grid: {
+                    color: 'red',
+                    borderColor: 'green'
+                  },
+                  offset: true,
+                  ticks:{
+                    color:'white',
+                    font: {
+                          size: 14,
+                        family: 'Gabarito'
+                      },
+                  },
+                    // type: 'category', // Use categories for X-axis
+                    title: {
+                        display: true,
+                        text: 'Speed (mi/hr)',
+                      color:'white',
+                      font: {
+                          size: 14,
+                        family: 'Gabarito'
+                      },
+                    },
+                  
+                },
+                y: {
+                  
+                  offset: true,
+                  grid: {
+                    color: 'red',
+                    borderColor: 'green'
+                  },
+                  ticks:{
+                    color:'white',
+                    
+                    font: {
+                          size: 14,
+                        family: 'Gabarito'
+                      },
+                  },
+                  
+                    title: {
+                      color:'white',
+                        display: true,
+                        text: 'Asteroid Name',
+                        font: {
+                          size: 14,
+                        family: 'Gabarito'
+                      },
+                    },
+                  
+                  
+                }
+            }
+        },
+      color:'white',
+  });
 }
 
 
