@@ -242,11 +242,13 @@ body {
     width:100%;
     display:flex;
     justify-content:space-between;
+    padding: 30px;
 }
 #timings li{
   color:white;
   list-style-type: none;
   display: inline-block;
+  text-align: center;
 }
 #timings p{
   color:#ffd700;
@@ -259,7 +261,6 @@ body {
   width:50%;
   padding-left: 40px;
   display:flex;
-  text-align:center;
   flex-direction: column;
 }
 .graph{

@@ -174,7 +174,7 @@ function showBarChart(originalData){
 
   
 
-  
+  let delayed;
   const barChart = new Chart(context, {
         type: 'bar',
       
@@ -193,6 +193,19 @@ function showBarChart(originalData){
             }]
         },
         options: {
+          barPercentage: 0.4,
+           animation: {
+              onComplete: () => {
+                delayed = true;
+              },
+              delay: (context) => {
+                let delay = 0;
+                if (context.type === 'data' && context.mode === 'default' && !delayed) {
+                  delay = context.dataIndex * 300 + context.datasetIndex * 100;
+                }
+                return delay;
+              },
+    },
            indexAxis: 'y',
             
           
@@ -224,10 +237,10 @@ function showBarChart(originalData){
            
             scales: {
                 x: {
-                  grid: {
-                    color: 'red',
-                    borderColor: 'green'
-                  },
+                  // grid: {
+                  //   color: 'red',
+                  //   borderColor: 'green'
+                  // },
                   offset: true,
                   ticks:{
                     color:'white',
@@ -251,10 +264,10 @@ function showBarChart(originalData){
                 y: {
                   
                   offset: true,
-                  grid: {
-                    color: 'red',
-                    borderColor: 'green'
-                  },
+                  // grid: {
+                  //   color: 'red',
+                  //   borderColor: 'green'
+                  // },
                   ticks:{
                     color:'white',
                     
