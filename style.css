@@ -227,6 +227,25 @@ body {
   flex-direction:row-reverse;
     justify-content:space-between;
 }
+.time{
+  padding:20px;
+     width:100%;
+  display:flex;
+
+ 
+}
+#timings{
+   
+  width:100%;
+  
+  display:flex;
+    justify-content:space-between;
+}
+#timings li{
+  color:white;
+  list-style-type: none;
+  display: inline-block;
+}
 .abstract{
   width:50%;
 }

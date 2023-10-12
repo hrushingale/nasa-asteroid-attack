@@ -25,7 +25,7 @@ function injectHTML(list) {
   const target = document.querySelector('#timings');
   target.innerHTML = '';
   list.forEach((item) => {
-    const str = `<li>${item.name} </li>`;
+    const str = `<li>${item.x} </li>`;
     target.innerHTML += str;
   });
 }
@@ -342,6 +342,7 @@ function showLineChart(originalData){
     return {x: element.name, y: element.approachTime};
   });
   console.log(data);
+  injectHTML(data);
 
   const context = document.querySelector('#asteroidTime');
 
