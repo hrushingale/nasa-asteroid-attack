@@ -142,8 +142,7 @@ function showBarChart(originalData){
   });
   const labels = data.map(item => item.x);
   const values = data.map(item => item.y.toFixed(2));
-  // console.log(labels);
-  // console.log(values);
+
       const context = document.querySelector('#asteroidSpeed');
 
   
@@ -329,30 +328,25 @@ function showPolarAreaChart(originalData){
   });
 }
 
-function showClockChart(originalData){
+function showLineChart(originalData){
   const data = originalData.map(function(element){
     return {x: element.name, y: element.approachTime};
   });
   console.log(data);
-  // var utcSeconds = 1697136420000;
-  // var d = new Date(0); // The 0 there is the key, which sets the date to the epoch
-  // d.setUTCSeconds(utcSeconds);
-  // console.log(d);
-  // console.log(d.getHours());
-  // console.log(d.getMinutes());
+
   const context = document.querySelector('#asteroidTime');
 
   const labels = data.map(item => item.x);
   let time = data.map(function(item){
     let d=new Date(0);
     d.setUTCSeconds(item.y);
-    return (d.getHours()/24);
+    return (d.getHours()+(d.getMinutes()/60));
     
   });
-  time=time.sort((a,b)=>a-b);
+  // time=time.sort((a,b)=>a-b);
   console.log(time);
-  const pieChart = new Chart(context, {
-        type: 'pie',
+  const lineChart = new Chart(context, {
+        type: 'line',
       
         data: {
             labels: labels,
@@ -452,7 +446,7 @@ async function mainEvent(){
   showBubbleChart(filteredData);
   showBarChart(filteredData);
   showPolarAreaChart(filteredData);
-  showClockChart(filteredData);
+  showLineChart(filteredData);
   
   
     
