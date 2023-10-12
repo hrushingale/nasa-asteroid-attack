@@ -351,6 +351,53 @@ function showClockChart(originalData){
   });
   time=time.sort((a,b)=>a-b);
   console.log(time);
+  const pieChart = new Chart(context, {
+        type: 'pie',
+      
+        data: {
+            labels: labels,
+          
+            datasets: [{           
+             
+                
+
+                label: 'Brightness of Asteroid',
+                data: time,
+            }]
+        },
+        options: {
+          
+          
+            plugins: {
+              tooltip:{
+                backgroundColor: '#000000',
+                titleFont: 'Gabarito',
+                titleColor: 'white',
+                callbacks: {
+                  label: function(item){
+                   console.log(item);
+                  },
+              },
+                
+                
+              },
+            legend: {
+                labels: {
+                  
+                    color: "white",
+                    // This more specific font property overrides the global property
+                    font: {
+                        size: 14,
+                      family: 'Gabarito'
+                    },
+                }
+            }
+        },
+           
+
+        },
+      color:'white',
+  });
   
   
   
