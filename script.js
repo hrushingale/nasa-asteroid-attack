@@ -41,21 +41,23 @@ console.log(data);
         data: {
             labels: labels,
             datasets: [{
-                label: 'Bubble Chart',
+                label: 'Size of Asteroid',
                 data: data,
                 backgroundColor: '#F8F87C', // Bubble color
             }]
         },
         options: {
+          backgroundColor:'white',
             plugins: {
             legend: {
                 labels: {
+                  
+                    color: "white",
                     // This more specific font property overrides the global property
                     font: {
                         size: 14,
-                      color:'white',
                       family: 'Gabarito'
-                    }
+                    },
                 }
             }
         },
@@ -64,21 +66,31 @@ console.log(data);
                 x: {
                    
                   offset: true,
-                  
+                  ticks:{
+                    color:'white'
+                  },
                     type: 'category', // Use categories for X-axis
                     title: {
                         display: true,
                         text: 'Asteroid Name',
+                      color:'white',
                     }
                 },
                 y: {
-                                    offset: true,
-
+                  offset: true,
+                  ticks:{
+                    color:'white'
+                  },
                   max:1,
                   
                     title: {
+                      color:'white',
                         display: true,
                         text: 'Max Diameter (miles)',
+                      font: {
+                        size: 14,
+                      family: 'Gabarito'
+                    },
                     },
                   
                   
