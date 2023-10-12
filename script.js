@@ -38,6 +38,7 @@ console.log(data);
     const context = document.querySelector('#asteroidSize');
     const bubbleChart = new Chart(context, {
         type: 'bubble',
+      
         data: {
             labels: labels,
             datasets: [{
@@ -47,8 +48,11 @@ console.log(data);
             }]
         },
         options: {
-          backgroundColor:'white',
+          
             plugins: {
+              tooltip:{
+            backgroundColor: '#F8F87C'
+          },
             legend: {
                 labels: {
                   
@@ -64,39 +68,60 @@ console.log(data);
            
             scales: {
                 x: {
-                   
+                  grid: {
+                    color: 'red',
+                    borderColor: 'green'
+                  },
                   offset: true,
                   ticks:{
-                    color:'white'
+                    color:'white',
+                    font: {
+                          size: 14,
+                        family: 'Gabarito'
+                      },
                   },
                     type: 'category', // Use categories for X-axis
                     title: {
                         display: true,
                         text: 'Asteroid Name',
                       color:'white',
+                      font: {
+                          size: 14,
+                        family: 'Gabarito'
+                      },
                     }
                 },
                 y: {
                   offset: true,
+                  grid: {
+                    color: 'red',
+                    borderColor: 'green'
+                  },
                   ticks:{
-                    color:'white'
+                    color:'white',
+                    
+                    font: {
+                          size: 14,
+                        family: 'Gabarito'
+                      },
                   },
                   max:1,
                   
                     title: {
                       color:'white',
                         display: true,
-                        text: 'Max Diameter (miles)',
-                      font: {
-                        size: 14,
-                      family: 'Gabarito'
-                    },
+                        text: 'Diameter (miles)',
+                        font: {
+                          size: 14,
+                        family: 'Gabarito'
+                      },
                     },
                   
                   
                 }
             }
-        }
+        },
+      color:'white',
   });
   
 
