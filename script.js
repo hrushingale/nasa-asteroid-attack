@@ -329,7 +329,23 @@ function showPolarAreaChart(originalData){
   });
 }
 
-function show
+function showClockChart(originalData){
+  const data = originalData.map(function(element){
+    return {x: element.name, y: element.approachTime};
+  });
+  console.log(data);
+  var utcSeconds = 1697136420000;
+  var d = new Date(0); // The 0 there is the key, which sets the date to the epoch
+  d.setUTCSeconds(utcSeconds);
+  console.log(d);
+  console.log(d.getHours());
+  console.log(d.getMinutes());
+  const context = document.querySelector('#asteroidTime');
+
+  const labels = data.map(item => item.x);
+  const time = data.map(item => {h:d.setUTCSeconds(item.y).getHours(),m:d.setUTCSeconds(item.y).getMinutes()});
+  
+}
 
 
 async function mainEvent(){
@@ -367,7 +383,9 @@ async function mainEvent(){
       minDiamater:object.estimated_diameter.miles.estimated_diameter_min,
       maxDiameter:object.estimated_diameter.miles.estimated_diameter_max,
       relativeVelocity: object.close_approach_data[0].relative_velocity.miles_per_hour,
-      approachTime: object.close_approach_data[0].close_approach_date_full.split(" ").pop()
+      // approachTime: object.close_approach_data[0].close_approach_date_full.split(" ").pop()
+      approachTime: object.close_approach_data[0].epoch_date_close_approach
+
       
       
     }
@@ -378,6 +396,7 @@ async function mainEvent(){
   showBubbleChart(filteredData);
   showBarChart(filteredData);
   showPolarAreaChart(filteredData);
+  showClockChart(filteredData);
   
   
     
