@@ -136,6 +136,14 @@ console.log(data);
 
 }
 
+function showBarChart(originalData){
+  const data = originalData.map(function(element){
+    return {x: element.name, y: element.relativeVelocity};
+  });
+  const labels = data.map(item => item.x);
+  const values = data.map(item => item.y);
+}
+
 
 
 async function mainEvent(){
