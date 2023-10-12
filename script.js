@@ -193,7 +193,11 @@ function showBarChart(originalData){
             }]
         },
         options: {
-          barPercentage: 0.4,
+          barPercentage: 2,
+          borderColor: 'white',
+          borderWidth: 2,
+          borderRadius: 10,
+          hoverBorderRadius: 20,
            animation: {
               onComplete: () => {
                 delayed = true;
@@ -402,7 +406,18 @@ function showLineChart(originalData){
             }]
         },
         options: {
-          
+          animations: {
+      y: {
+        easing: 'easeInOutElastic',
+        from: (ctx) => {
+          if (ctx.type === 'data') {
+            if (ctx.mode === 'default' && !ctx.dropped) {
+              ctx.dropped = true;
+              return 0;
+            }
+          }
+        }
+      },
             plugins: {
               tooltip:{
                 backgroundColor: '#000000',
