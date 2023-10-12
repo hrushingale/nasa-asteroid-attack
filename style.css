@@ -16,14 +16,14 @@ to this section's matching END comment to see page-specific styles.
 
 /* Our default values set as CSS variables */
 :root {
-  --color-bg: #69F7BE;
+  --color-bg: #000000;
   --color-text-main: #000000;
   --color-primary: #FFFF00;
   --wrapper-height: 87vh;
   --image-max-width: 300px;
   --image-margin: 3rem;
-  --font-family: 'Bebas Neue', sans-serif;;
-  --font-family-header: 'Bebas Neue', sans-serif;;
+  --font-family: 'Bebas Neue', sans-serif;
+  --font-family-header: 'Bebas Neue', sans-serif;
 }
 
 /* Basic page style resets */
@@ -71,16 +71,17 @@ to this section's matching END comment to see page-specific styles.
         .content {
             position: relative; /* Change to relative to make it part of the document flow */
             text-align: center;
-            color: #ffffff;
                       transform: translate(-50%, -50%);
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); 
 
             top: 50%;
             left: 50%;
 /*             z-index: 1; /* Set a higher z-index to ensure it's above the video */ 
         }
 
-        .content h1 {
+        h1 {
+                      color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); 
+
             font-size: 48px;
         }
 

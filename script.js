@@ -53,7 +53,7 @@ console.log(data);
                     // This more specific font property overrides the global property
                     font: {
                         size: 14,
-                      family:
+                      family: 'Gabarito'
                     }
                 }
             }
