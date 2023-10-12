@@ -142,6 +142,8 @@ function showBarChart(originalData){
   });
   const labels = data.map(item => item.x);
   const values = data.map(item => item.y);
+  console.log(labels);
+  console.log(values);
       const context = document.querySelector('#asteroidSpeed');
 
   const barChart = new Chart(context, {
@@ -149,10 +151,12 @@ function showBarChart(originalData){
       
         data: {
             labels: labels,
+          
             datasets: [{
               
-                axis:'y',
-                  fill: false,
+              // axis: 'y',
+                
+                  // fill: false,
 
                 label: 'Size of Asteroid',
                 data: values,
@@ -160,7 +164,7 @@ function showBarChart(originalData){
             }]
         },
         options: {
-          indexAxis:'y',
+           indexAxis: 'y',
 
           
             plugins: {
@@ -191,6 +195,7 @@ function showBarChart(originalData){
            
             scales: {
                 x: {
+                  max:10,
                   grid: {
                     color: 'red',
                     borderColor: 'green'
@@ -212,9 +217,11 @@ function showBarChart(originalData){
                           size: 14,
                         family: 'Gabarito'
                       },
-                    }
+                    },
+                  
                 },
                 y: {
+                  
                   offset: true,
                   grid: {
                     color: 'red',
