@@ -19,7 +19,16 @@ function showDataInConsole(data){
   console.table(data);  
 }
 
-  const Chart = window.Chart;
+const Chart = window.Chart;
+function injectHTML(list) {
+  console.log('fired injectHTML');
+  const target = document.querySelector('#timings');
+  target.innerHTML = '';
+  list.forEach((item) => {
+    const str = `<li>${item.name} </li>`;
+    target.innerHTML += str;
+  });
+}
 
 function showBubbleChart(originalData){
   
