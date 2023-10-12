@@ -19,6 +19,7 @@ function showDataInConsole(data){
   console.table(data);  
 }
 
+  const Chart = window.Chart;
 
 function showBubbleChart(originalData){
   
@@ -32,7 +33,6 @@ console.log(data);
   const labels = data.map(item => item.x);
   const values = data.map(item => item.y);
   const radii = data.map(item => item.r);
-  const Chart = window.Chart;
 
 
     const context = document.querySelector('#asteroidSize');
@@ -142,6 +142,109 @@ function showBarChart(originalData){
   });
   const labels = data.map(item => item.x);
   const values = data.map(item => item.y);
+      const context = document.querySelector('#asteroidSpeed');
+
+  const barChart = new Chart(context, {
+        type: 'bar',
+      
+        data: {
+            labels: labels,
+            datasets: [{
+              
+                axis:'y',
+                  fill: false,
+
+                label: 'Size of Asteroid',
+                data: values,
+                backgroundColor: '#ffd700', // Bubble color
+            }]
+        },
+        options: {
+          indexAxis:'y',
+
+          
+            plugins: {
+              tooltip:{
+                backgroundColor: '#000000',
+                titleFont: 'Gabarito',
+                titleColor: 'white',
+                callbacks: {
+                  label: function(item){
+                   return item.parsed.y.toFixed(2)+' mi';
+                  },
+              },
+                
+                
+              },
+            legend: {
+                labels: {
+                  
+                    color: "white",
+                    // This more specific font property overrides the global property
+                    font: {
+                        size: 14,
+                      family: 'Gabarito'
+                    },
+                }
+            }
+        },
+           
+            scales: {
+                x: {
+                  grid: {
+                    color: 'red',
+                    borderColor: 'green'
+                  },
+                  offset: true,
+                  ticks:{
+                    color:'white',
+                    font: {
+                          size: 14,
+                        family: 'Gabarito'
+                      },
+                  },
+                    type: 'category', // Use categories for X-axis
+                    title: {
+                        display: true,
+                        text: 'Asteroid Name',
+                      color:'white',
+                      font: {
+                          size: 14,
+                        family: 'Gabarito'
+                      },
+                    }
+                },
+                y: {
+                  offset: true,
+                  grid: {
+                    color: 'red',
+                    borderColor: 'green'
+                  },
+                  ticks:{
+                    color:'white',
+                    
+                    font: {
+                          size: 14,
+                        family: 'Gabarito'
+                      },
+                  },
+                  
+                    title: {
+                      color:'white',
+                        display: true,
+                        text: 'Speed (miles)',
+                        font: {
+                          size: 14,
+                        family: 'Gabarito'
+                      },
+                    },
+                  
+                  
+                }
+            }
+        },
+      color:'white',
+  });
 }
 
 
@@ -186,6 +289,7 @@ async function mainEvent(){
   }
   showDataInConsole(filteredData);
   showBubbleChart(filteredData);
+  showBarChart(filteredData);
   
   
     
