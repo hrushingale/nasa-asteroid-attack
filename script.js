@@ -22,13 +22,7 @@ function showDataInConsole(data){
 
 function showBubbleChart(originalData){
   
-//   const data = [
-//     { x: "A", y: 5, r: 10 }, // x: Label for the X-axis, y: Value for the Y-axis, r: Radius of the bubble
-//     { x: "B", y: 7, r: 15 },
-//     { x: "C", y: 3, r: 8 },
-//     { x: "D", y: 10, r: 20 },
-//     { x: "E", y: 6, r: 12 },
-// ];
+
   const data = originalData.map(function(element){
     return {x: element.name, y: element.maxDiameter, r:element.maxDiameter*100};
   });
@@ -40,14 +34,7 @@ console.log(data);
   const radii = data.map(item => item.r);
   const Chart = window.Chart;
 
-  
-  // const labels=data.map(function(element){
-  //   return element.name;
-  // });
-  // console.log("Bubble Labels:"+labels);
-  // const brightnessData=data.map(function(element){
-  //   return element.brightness_magnitude;
-  // });
+
     const context = document.querySelector('#asteroidSize');
     const bubbleChart = new Chart(context, {
         type: 'bubble',
@@ -60,6 +47,17 @@ console.log(data);
             }]
         },
         options: {
+            plugins: {
+            legend: {
+                labels: {
+                    // This more specific font property overrides the global property
+                    font: {
+                        size: 14,
+                      family:
+                    }
+                }
+            }
+        },
            
             scales: {
                 x: {
