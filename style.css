@@ -158,7 +158,7 @@ a:not(.btn--remix):visited {
   font-style: normal;
   font-weight: normal;
   font-size: 1.1rem;
-  color: #000000;
+/*   color: #ffffff; */
   text-decoration: none;
   border-style: none;
 }
@@ -197,14 +197,14 @@ body {
   justify-content:center;
   background-color: var(--color-bg);
 }
-.diameter{
+#diameter{
   padding:20px;
   width:100%;
   display:flex;
   flex-direction:row;
   justify-content:space-between;
 }
-.velocity{
+#velocity{
   padding:20px;
   width:100%;
   display:flex;
@@ -212,7 +212,7 @@ body {
     justify-content:space-between;
 
 }
-.brightness{
+#brightness{
   padding:20px;
   width:100%;
   display:flex;
