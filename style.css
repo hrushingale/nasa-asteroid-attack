@@ -136,8 +136,8 @@ to this section's matching END comment to see page-specific styles.
         }
 
         .navbar a:hover {
-            color: #ffd700; /* Change color on hover */
-        }
+            color: #ffd700; 
+}
 /* Our remix on glitch button */
 
 
@@ -280,6 +280,13 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+}
+
+.content h1:hover{
+  color: #ffd700;
+}
+.content h2:hover{
+  color: #ffd700;
 }
 
 /* Very light scaling for our illustration */

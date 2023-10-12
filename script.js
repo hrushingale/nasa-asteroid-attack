@@ -16,7 +16,7 @@ function injectHTML(list) {
   list.forEach((item) => {
     let d=new Date(0);
     d.setUTCSeconds(item.y);
-    const str = `<li>${item.x}<br><p> ${d.getHours()} ${d.getMinutes()}</p> </li>`;
+    const str = `<li>${item.x}<br><p> ${String(d.getHours()).padStart(2,'0')} ${String(d.getMinutes()).padStart(2,'0')}</p> </li>`;
     target.innerHTML += str;
   });
   
