@@ -350,17 +350,17 @@ function showLineChart(originalData){
       
         data: {
             labels: labels,
-          
-            datasets: [{           
-             
-                
+            datasets: [{
+                    cubicInterpolationMode: 'monotone',
+                    tension: 0.1,
+                    borderColor: 'rgb(75, 192, 192)',
 
-                label: 'Brightness of Asteroid',
-                data: time,
+                    label: 'Incoming Time',
+                    data: time,
+                    backgroundColor: '#ffd700', // Bubble color
             }]
         },
         options: {
-          
           
             plugins: {
               tooltip:{
@@ -387,8 +387,64 @@ function showLineChart(originalData){
                 }
             }
         },
-           
-
+           interaction: {
+      intersect: false,
+    },
+            scales: {
+                x: {
+                  grid: {
+                    color: 'red',
+                    borderColor: 'green'
+                  },
+                  offset: true,
+                  ticks:{
+                    color:'white',
+                    font: {
+                          size: 14,
+                        family: 'Gabarito'
+                      },
+                  },
+                    type: 'category', // Use categories for X-axis
+                    title: {
+                        display: true,
+                        text: 'Asteroid Name',
+                      color:'white',
+                      font: {
+                          size: 14,
+                        family: 'Gabarito'
+                      },
+                    }
+                },
+                y: {
+                  offset: true,
+                  grid: {
+                    color: 'red',
+                    borderColor: 'green'
+                  },
+                  ticks:{
+                    color:'white',
+                    
+                    font: {
+                          size: 14,
+                        family: 'Gabarito'
+                      },
+                  },
+                  min: 0,
+                  max: 24,
+                  
+                    title: {
+                      color:'white',
+                        display: true,
+                        text: 'Time (miles)',
+                        font: {
+                          size: 14,
+                        family: 'Gabarito'
+                      },
+                    },
+                  
+                  
+                }
+            }
         },
       color:'white',
   });
