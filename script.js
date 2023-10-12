@@ -56,8 +56,7 @@ console.log(data);
                 titleColor: 'white',
                 callbacks: {
                   label: function(item){
-                    console.log("this");
-                  console.log(item.formattedValue);
+                   return item.parsed.y.toFixed(2)+' mi';
                   },
               },
                 
