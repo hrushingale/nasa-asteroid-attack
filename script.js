@@ -179,7 +179,7 @@ function showBarChart(originalData){
                 titleColor: 'white',
                 callbacks: {
                   label: function(item){
-                   console.log(item.parsed.x.toFixed(2));
+                   return item.parsed.x.toFixed(2)+' mi/hr';
                   },
               },
                 
@@ -265,9 +265,13 @@ async function mainEvent(){
    
   
   const API_KEY='q2xUGLYmDe9zrDTru4ZEbOng9keQpnoTqCG97WKk';
-  const START_DATE='2023-10-10';
-  const END_DATE='2023-10-10';
-  const apiUrl=`https://api.nasa.gov/neo/rest/v1/feed?start_date=${START_DATE}&end_date=${END_DATE}&api_key=${API_KEY}`;
+  const today=new Date();
+  var dd = String(today.getDate()).padStart(2, '0');
+  var mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
+  var yyyy = String(today.getFullYear());
+  console.log("Date:"+ yyyy+'-'+mm+"-"+dd);
+  const START_DATE=yyyy+'-'+mm+"-"+dd;
+  const apiUrl=`https://api.nasa.gov/neo/rest/v1/feed?start_date=${START_DATE}&end_date=${START_DATE}&api_key=${API_KEY}`;
   const results=await fetch(apiUrl);
   const arrayFromJson=await results.json();
   let nearEarthObjects=arrayFromJson.near_earth_objects[START_DATE];

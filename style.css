@@ -208,15 +208,19 @@ body {
   padding:20px;
   width:100%;
   display:flex;
-  flex-direction:row;
+  flex-direction:row-reverse;
     justify-content:space-between;
 
 }
 .abstract{
   width:50%;
 }
+.abstract{
+  width:50%;
+}
 .graph{
   width:50%;
+  display: flex;
 }
 
 /* Page structure */
