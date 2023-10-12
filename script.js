@@ -27,22 +27,24 @@ function injectHTML(list) {
   const target = document.querySelector('#timings');
   target.innerHTML = '';
   list.forEach((item) => {
-    const str = `<li>${item.x}<br>  </li>`;
+    let d=new Date(0);
+    d.setUTCSeconds(item.y);
+    const str = `<li>${item.x}<br><p> ${d.getHours()}:${d.getMinutes()}</p> </li>`;
     target.innerHTML += str;
   });
   
   
   
-  const targetNew = document.querySelector('#time-logs');
-  targetNew.innerHTML = '';
-  list.forEach((item) => {
+//   const targetNew = document.querySelector('#time-logs');
+//   targetNew.innerHTML = '';
+//   list.forEach((item) => {
     
     
-    let d=new Date(0);
-    d.setUTCSeconds(item.y);
-    const str = `<li>${d.getHours()} </li>`;
-    targetNew.innerHTML += str;
-  });
+//     let d=new Date(0);
+//     d.setUTCSeconds(item.y);
+//     const str = `<li>${d.getHours()} </li>`;
+//     targetNew.innerHTML += str;
+//   });
   
 }
 

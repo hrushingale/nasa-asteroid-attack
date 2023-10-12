@@ -235,29 +235,22 @@ body {
  
 }
 
-.timing-details{
-  display: flex;
-  flex-direction:column;
-}
 
-
-#time-logs li{
-  color:#ffd700;
-  list-style-type: none;
-  display: inline-block;
-}
 
 #timings{
    
-  width:100%;
-  
-  display:flex;
+    width:100%;
+    display:flex;
     justify-content:space-between;
 }
 #timings li{
   color:white;
   list-style-type: none;
   display: inline-block;
+}
+#timings p{
+  color:#ffd700;
+  size: 24px;
 }
 .abstract{
   width:50%;
@@ -266,6 +259,7 @@ body {
   width:50%;
   padding-left: 40px;
   display:flex;
+  text-align:center;
   flex-direction: column;
 }
 .graph{
