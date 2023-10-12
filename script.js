@@ -263,9 +263,13 @@ function showPolarAreaChart(originalData){
    const context = document.querySelector('#asteroidBrightness');
 
    const labels = data.map(item => item.x);
-  const values = data.map(item => item.y);
-  const bgColor=values.map(item=>`rgba(255, 255, 255, ${1-Math.ceil(item)/100})`);
-
+  let values = data.map(item => item.y);
+  values=values.sort((a,b)=>a-b);
+  console.log(values);
+  let factor=1/values.length;
+  console.log("factor:"+factor);
+  let i=0;
+  const bgColor=values.map(item=>`rgba(255, 215, 0, ${i=i+factor})`);
   console.log(bgColor);
   const polarAreaChart = new Chart(context, {
         type: 'polarArea',
