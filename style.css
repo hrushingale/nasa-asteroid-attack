@@ -49,17 +49,14 @@ to this section's matching END comment to see page-specific styles.
 
 /* Video Container */
         .video-container {
-            position: fixed;
-            top: 0;
-            right: 0;
-            bottom: 0;
-            left: 0;
+            position: relative;
+         
             overflow: hidden;
         }
 
         /* Video Styles */
         video {
-            min-width: 100%;
+              min-width: 100%;
             min-height: 100%;
             width: auto;
             height: auto;
@@ -67,7 +64,20 @@ to this section's matching END comment to see page-specific styles.
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            opacity: 0.8; /* Adjust opacity as needed */
+        }
+        .content {
+            position: relative; /* Change to relative to make it part of the document flow */
+            text-align: center;
+            color: #ffffff;
+            z-index: 1; /* Set a higher z-index to ensure it's above the video */
+        }
+
+        .content h1 {
+            font-size: 48px;
+        }
+
+        .content p {
+            font-size: 24px;
         }
 
         /* Header Styles */
@@ -158,7 +168,8 @@ END Glitch hello-app default styles
 
 
 body {
-/*   margin: 0px; */
+  margin: 0px;
+  padding:0;
   display: flex;
   flex-direction:column;
   align-items:center;
