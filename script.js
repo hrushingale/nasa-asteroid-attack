@@ -138,128 +138,124 @@ console.log(data);
 
 function showBarChart(originalData){
   const data = originalData.map(function(element){
-    return {x: element.name, y: element.relativeVelocity.toFixed(2)};
+    return {x: element.name, y: Number(element.relativeVelocity)};
   });
   const labels = data.map(item => item.x);
-  const values = data.map(item => item.y);
+  const values = data.map(item => item.y.toFixed(2));
   console.log(labels);
   console.log(values);
       const context = document.querySelector('#asteroidSpeed');
 
   
-  const barChart=new Chart(context,{
+//   const barChart=new Chart(context,{
     
-  });
-  
-//   const barChart = new Chart(context, {
-//         type: 'bar',
-      
-//         data: {
-//             labels: labels,
-          
-//             datasets: [{
-              
-//               axis: 'y',
-                
-//                   // fill: false,
-
-//                 label: 'Speed of Asteroid',
-//                 data: values,
-//                 backgroundColor: '#ffd700', // Bubble color
-//             }]
-//         },
-//         options: {
-//            indexAxis: 'y',
-//             elements: {
-//                   bar: {
-//                     borderWidth: 2,
-//                   }
-//                 },
-          
-//             plugins: {
-//               tooltip:{
-//                 backgroundColor: '#000000',
-//                 titleFont: 'Gabarito',
-//                 titleColor: 'white',
-//                 callbacks: {
-//                   label: function(item){
-//                    return item.parsed.y.toFixed(2)+' mi';
-//                   },
-//               },
-                
-                
-//               },
-//             legend: {
-//                 labels: {
-                  
-//                     color: "white",
-//                     // This more specific font property overrides the global property
-//                     font: {
-//                         size: 14,
-//                       family: 'Gabarito'
-//                     },
-//                 }
-//             }
-//         },
-           
-//             scales: {
-//                 x: {
-//                   grid: {
-//                     color: 'red',
-//                     borderColor: 'green'
-//                   },
-//                   offset: true,
-//                   ticks:{
-//                     color:'white',
-//                     font: {
-//                           size: 14,
-//                         family: 'Gabarito'
-//                       },
-//                   },
-//                     type: 'category', // Use categories for X-axis
-//                     title: {
-//                         display: true,
-//                         text: 'Speed (mi/hr)',
-//                       color:'white',
-//                       font: {
-//                           size: 14,
-//                         family: 'Gabarito'
-//                       },
-//                     },
-                  
-//                 },
-//                 y: {
-                  
-//                   offset: true,
-//                   grid: {
-//                     color: 'red',
-//                     borderColor: 'green'
-//                   },
-//                   ticks:{
-//                     color:'white',
-                    
-//                     font: {
-//                           size: 14,
-//                         family: 'Gabarito'
-//                       },
-//                   },
-                  
-//                     title: {
-//                       color:'white',
-//                         display: true,
-//                         text: 'Asteroid Name',
-//                         font: {
-//                           size: 14,
-//                         family: 'Gabarito'
-//                       },
-//                     },
-                  
-                  
-//                 }
-//             }
-//         },
-//       color:'white',
 //   });
+  
+  const barChart = new Chart(context, {
+        type: 'bar',
+      
+        data: {
+            labels: labels,
+          
+            datasets: [{
+              
+              axis: 'y',
+                
+                  // fill: false,
+
+                label: 'Speed of Asteroid',
+                data: values,
+                backgroundColor: '#ffd700', // Bubble color
+            }]
+        },
+        options: {
+           indexAxis: 'y',
+            
+          
+            plugins: {
+              tooltip:{
+                backgroundColor: '#000000',
+                titleFont: 'Gabarito',
+                titleColor: 'white',
+                callbacks: {
+                  label: function(item){
+                   console.log(item.parsed.x.toFixed(2));
+                  },
+              },
+                
+                
+              },
+            legend: {
+                labels: {
+                  
+                    color: "white",
+                    // This more specific font property overrides the global property
+                    font: {
+                        size: 14,
+                      family: 'Gabarito'
+                    },
+                }
+            }
+        },
+           
+            scales: {
+                x: {
+                  grid: {
+                    color: 'red',
+                    borderColor: 'green'
+                  },
+                  offset: true,
+                  ticks:{
+                    color:'white',
+                    font: {
+                          size: 14,
+                        family: 'Gabarito'
+                      },
+                  },
+                    // type: 'category', // Use categories for X-axis
+                    title: {
+                        display: true,
+                        text: 'Speed (mi/hr)',
+                      color:'white',
+                      font: {
+                          size: 14,
+                        family: 'Gabarito'
+                      },
+                    },
+                  
+                },
+                y: {
+                  
+                  offset: true,
+                  grid: {
+                    color: 'red',
+                    borderColor: 'green'
+                  },
+                  ticks:{
+                    color:'white',
+                    
+                    font: {
+                          size: 14,
+                        family: 'Gabarito'
+                      },
+                  },
+                  
+                    title: {
+                      color:'white',
+                        display: true,
+                        text: 'Asteroid Name',
+                        font: {
+                          size: 14,
+                        family: 'Gabarito'
+                      },
+                    },
+                  
+                  
+                }
+            }
+        },
+      color:'white',
+  });
 }
 
 
