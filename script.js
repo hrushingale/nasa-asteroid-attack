@@ -323,66 +323,13 @@ function showPolarAreaChart(originalData){
             }
         },
            
-//             scales: {
-//                 x: {
-//                   // grid: {
-//                   //   color: 'red',
-//                   //   borderColor: 'green'
-//                   // },
-//                   // offset: true,
-//                   // ticks:{
-//                   //   color:'white',
-//                   //   font: {
-//                   //         size: 14,
-//                   //       family: 'Gabarito'
-//                   //     },
-//                   // },
-//                     // type: 'category', // Use categories for X-axis
-//                     title: {
-//                         display: false,
-//                         text: 'Speed (mi/hr)',
-//                       color:'white',
-//                       font: {
-//                           size: 14,
-//                         family: 'Gabarito'
-//                       },
-//                     },
-                  
-//                 },
-//                 y: {
-                  
-//                   offset: false,
-// //                   grid: {
-// //                     color: 'red',
-// //                     borderColor: 'green'
-// //                   },
-// //                   ticks:{
-// //                     color:'white',
-                    
-// //                     font: {
-// //                           size: 14,
-// //                         family: 'Gabarito'
-// //                       },
-// //                   },
-                  
-//                     title: {
-//                       color:'white',
-//                         display: true,
-//                         text: 'Asteroid Name',
-//                         font: {
-//                           size: 14,
-//                         family: 'Gabarito'
-//                       },
-//                     },
-                  
-                  
-//                 }
-//             }
+
         },
       color:'white',
   });
 }
 
+function show
 
 
 async function mainEvent(){
