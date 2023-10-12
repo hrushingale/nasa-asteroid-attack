@@ -234,13 +234,12 @@ body {
 
  
 }
-#time-logs{
-   
-  width:100%;
-  
-  display:flex;
-    justify-content:space-between;
+
+.timing-details{
+  display: flex;
+  flex-direction:column;
 }
+
 
 #time-logs li{
   color:#ffd700;

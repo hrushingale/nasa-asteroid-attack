@@ -27,7 +27,7 @@ function injectHTML(list) {
   const target = document.querySelector('#timings');
   target.innerHTML = '';
   list.forEach((item) => {
-    const str = `<li>${item.x} </li>`;
+    const str = `<li>${item.x}<br>  </li>`;
     target.innerHTML += str;
   });
   
@@ -41,7 +41,7 @@ function injectHTML(list) {
     let d=new Date(0);
     d.setUTCSeconds(item.y);
     const str = `<li>${d.getHours()} </li>`;
-    target.innerHTML += str;
+    targetNew.innerHTML += str;
   });
   
 }
