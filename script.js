@@ -334,16 +334,25 @@ function showClockChart(originalData){
     return {x: element.name, y: element.approachTime};
   });
   console.log(data);
-  var utcSeconds = 1697136420000;
-  var d = new Date(0); // The 0 there is the key, which sets the date to the epoch
-  d.setUTCSeconds(utcSeconds);
-  console.log(d);
-  console.log(d.getHours());
-  console.log(d.getMinutes());
+  // var utcSeconds = 1697136420000;
+  // var d = new Date(0); // The 0 there is the key, which sets the date to the epoch
+  // d.setUTCSeconds(utcSeconds);
+  // console.log(d);
+  // console.log(d.getHours());
+  // console.log(d.getMinutes());
   const context = document.querySelector('#asteroidTime');
 
   const labels = data.map(item => item.x);
-  const time = data.map(item => {h:d.setUTCSeconds(item.y).getHours(),m:d.setUTCSeconds(item.y).getMinutes()});
+  let time = data.map(function(item){
+    let d=new Date(0);
+    d.setUTCSeconds(item.y);
+    return (d.getHours()/24);
+    
+  });
+  time=time.sort((a,b)=>a-b);
+  console.log(time);
+  
+  
   
 }
 
