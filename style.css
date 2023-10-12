@@ -266,6 +266,8 @@ body {
 .abstract-right{
   width:50%;
   padding-left: 40px;
+  display:flex;
+  flex-direction: column;
 }
 .graph{
   width:50%;
