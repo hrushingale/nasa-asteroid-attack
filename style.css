@@ -180,7 +180,9 @@ END Glitch hello-app default styles
 
 
 
-
+P{
+  color:#ffffff;
+}
 body {
   margin: 0px;
   padding:0;
@@ -190,6 +192,18 @@ body {
   font-family: 'Bebas Neue', sans-serif;;
   justify-content:center;
   background-color: var(--color-bg);
+}
+.diameter{
+  padding:20px;
+  width:100%;
+  display:flex;
+  flex-direction:row;
+}
+.abstract{
+  width:50%;
+}
+.graph{
+  width:50%;
 }
 
 /* Page structure */
