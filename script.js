@@ -257,6 +257,12 @@ function showBarChart(originalData){
       color:'white',
   });
 }
+function showPolarAreaChart(originalData){
+  const data = originalData.map(function(element){
+    return {x: element.name, y: element.absolute_magnitude_h};
+  });
+  console.log(data);
+}
 
 
 
@@ -305,6 +311,7 @@ async function mainEvent(){
   showDataInConsole(filteredData);
   showBubbleChart(filteredData);
   showBarChart(filteredData);
+  showPolarAreaChart(filteredData);
   
   
     
