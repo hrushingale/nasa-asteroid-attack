@@ -264,8 +264,9 @@ function showPolarAreaChart(originalData){
 
    const labels = data.map(item => item.x);
   const values = data.map(item => item.y);
+  const bgColor=values.map(item=>`rgba(255, 255, 255, ${1-Math.ceil(item)/100})`);
 
-  
+  console.log(bgColor);
   const polarAreaChart = new Chart(context, {
         type: 'polarArea',
       
@@ -278,9 +279,7 @@ function showPolarAreaChart(originalData){
 
                 label: 'Brightness of Asteroid',
                 data: values,
-                backgroundColor: values.map(function(color){
-                  return '#ffd700'
-                }), // Bubble color
+                backgroundColor: bgColor, // Bubble color
             }]
         },
         options: {
