@@ -409,10 +409,10 @@ function showLineChart(originalData){
   
   const data = originalData.map(function(element){
     
-    // let d=new Date(0);
-    // d.setUTCSeconds(element.approachTime);
+    let d=new Date(0);
+    d.setUTCSeconds(element.approachTime);
     
-    return {x: element.name, y: element.approachTime};
+    return {x: element.name, y: element.approachTime, ampm:formatAMPM(d)};
   });
 
   
@@ -424,7 +424,7 @@ function showLineChart(originalData){
 const delayBetweenPoints = totalDuration / data.length;
   const previousY = (ctx) => ctx.index === 0 ? ctx.chart.scales.y.getPixelForValue(100) :
   ctx.chart.getDatasetMeta(ctx.datasetIndex).data[ctx.index - 1].getProps(['y'], true).y;
-  const animation = {
+const animation = {
   x: {
     type: 'number',
     easing: 'linear',
@@ -456,14 +456,14 @@ const delayBetweenPoints = totalDuration / data.length;
   const context = document.querySelector('#asteroidTime');
 
   const labels = data.map(item => item.x);
-//   let time = data.map(function(item){
-//     let d=new Date(0);
-//     d.setUTCSeconds(item.y);
-//     return (d.getHours()+(d.getMinutes()/60));
+  let time = data.map(function(item){
+    let d=new Date(0);
+    d.setUTCSeconds(item.y);
+    return (d.getHours()+(d.getMinutes()/60));
     
-//   });
+  });
   // time=time.sort((a,b)=>a-b);
-  // console.log(time);
+  console.log(time);
   console.log(data);
   const lineChart = new Chart(context, {
         type: 'line',
@@ -476,7 +476,7 @@ const delayBetweenPoints = totalDuration / data.length;
                     borderColor: 'grey',
 
                     label: 'Incoming Time',
-                    data: data,
+                    data: time,
                     backgroundColor: '#ffd700', // Bubble color
             }]
         },
@@ -503,7 +503,9 @@ const delayBetweenPoints = totalDuration / data.length;
                 titleColor: 'white',
                 callbacks: {
                   label: function(item){
-                   return data.y;
+                    var num=item;
+                    var decimalpart=num%1;
+                   return decimalpart;
                   },
               },
                 
