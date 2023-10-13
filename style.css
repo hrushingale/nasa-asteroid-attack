@@ -360,7 +360,7 @@ input {
 
 @media (max-width: 768px) {
      .navbar {
-                 position:fixed;
+                 position:relative;   /*this the reason why*/
                 align-items: center;
             }
 
