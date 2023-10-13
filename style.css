@@ -265,6 +265,7 @@ body {
     display:flex;
     justify-content:space-between;
     padding: 30px;
+  font-family: 'Bebas-Neue', sans-serif;
 }
 #timings li{
   color:white;

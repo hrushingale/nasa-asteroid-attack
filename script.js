@@ -600,7 +600,7 @@ async function mainEvent(){
   var yyyy = String(today.getFullYear());
   const START_DATE=yyyy+'-'+mm+"-"+dd;
   const dateDisplay = document.querySelector("#todayData");
-  dateDisplay.innerHTML = " "+today.toLocaleString('default');
+  dateDisplay.innerHTML = "&ensp;"+today.toLocaleString('default');
   console.log("Date:"+ yyyy+'-'+mm+"-"+dd);
   const apiUrl=`https://api.nasa.gov/neo/rest/v1/feed?start_date=${START_DATE}&end_date=${START_DATE}&api_key=${API_KEY}`;
   const results=await fetch(apiUrl);
