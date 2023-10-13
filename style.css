@@ -101,10 +101,13 @@ to this section's matching END comment to see page-specific styles.
             font-weight: bold;
             text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Add text shadow for readability */
         }
+
+
+
  .navbar {
             background-color: #000000;
             padding: 10px 0;
-            position: fixed;
+            position: absolute;
             top: 0;
             width: 100%;
             z-index: 1;
@@ -327,9 +330,9 @@ input {
 }
 
 /* Subheading */
-h2 {
+/* h2 {
   color: #f1f2ed;
-}
+} */
 
 /* Interactive image */
 .illustration:active {
@@ -361,11 +364,11 @@ h2 {
                 align-items: center;
             }
 
-         .navbar a {
+/*          .navbar a {
                 float: none;
                 display: block;
                 text-align: left;
-            }
+            } */
   
    .video-container {
                 height: 50vh;
