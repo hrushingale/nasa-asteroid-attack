@@ -206,17 +206,19 @@ function showBarChart(originalData){
               tooltip:{
                 backgroundColor: '#000000',
                 displayColors: false,
-                borderColor: '#ffffff',
+                borderColor: '#ffd700',
                 borderWidth: 2,
                 titleFont: {
                  family: 'Gabarito',
                   weight: 600,
                 },
+                
+                titleSpacing: 3,
                 bodyFont: {
                   family: 'Gabarito',
                   weight: 600,
                 },
-                bodyColor: #ffd700
+                bodyColor: '#ffd700',
                 titleColor: 'white',
                 callbacks: {
                   label: function(item){
