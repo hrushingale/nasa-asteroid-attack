@@ -408,8 +408,15 @@ function showLineChart(originalData){
   
   
   const data = originalData.map(function(element){
+    
+    // let d=new Date(0);
+    // d.setUTCSeconds(element.approachTime);
+    
     return {x: element.name, y: element.approachTime};
   });
+
+  
+  
   console.log(data);
   injectHTML(data);
   
@@ -417,7 +424,7 @@ function showLineChart(originalData){
 const delayBetweenPoints = totalDuration / data.length;
   const previousY = (ctx) => ctx.index === 0 ? ctx.chart.scales.y.getPixelForValue(100) :
   ctx.chart.getDatasetMeta(ctx.datasetIndex).data[ctx.index - 1].getProps(['y'], true).y;
-const animation = {
+  const animation = {
   x: {
     type: 'number',
     easing: 'linear',
@@ -449,14 +456,15 @@ const animation = {
   const context = document.querySelector('#asteroidTime');
 
   const labels = data.map(item => item.x);
-  let time = data.map(function(item){
-    let d=new Date(0);
-    d.setUTCSeconds(item.y);
-    return (d.getHours()+(d.getMinutes()/60));
+//   let time = data.map(function(item){
+//     let d=new Date(0);
+//     d.setUTCSeconds(item.y);
+//     return (d.getHours()+(d.getMinutes()/60));
     
-  });
+//   });
   // time=time.sort((a,b)=>a-b);
-  console.log(time);
+  // console.log(time);
+  console.log(data);
   const lineChart = new Chart(context, {
         type: 'line',
       
@@ -465,14 +473,15 @@ const animation = {
             datasets: [{
                     cubicInterpolationMode: 'monotone',
                     tension: 0.1,
-                    borderColor: '#ffd700',
+                    borderColor: 'grey',
 
                     label: 'Incoming Time',
-                    data: time,
+                    data: data,
                     backgroundColor: '#ffd700', // Bubble color
             }]
         },
         options: {
+          pointRadius: 10,
           animations: animation,
             plugins: {
               tooltip:{
@@ -494,7 +503,7 @@ const animation = {
                 titleColor: 'white',
                 callbacks: {
                   label: function(item){
-                   console.log(item);
+                   return data.y;
                   },
               },
                 
