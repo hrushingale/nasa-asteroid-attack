@@ -62,8 +62,21 @@ function showBubbleChart(originalData){
           
             plugins: {
               tooltip:{
-                backgroundColor: '#000000',
-                titleFont: 'Gabarito',
+                 backgroundColor: '#000000',
+                displayColors: false,
+                borderColor: '#ffd700',
+                borderWidth: 2,
+                titleFont: {
+                 family: 'Gabarito',
+                  weight: 600,
+                },
+                
+                titleSpacing: 3,
+                bodyFont: {
+                  family: 'Gabarito',
+                  weight: 600,
+                },
+                bodyColor: '#ffd700',
                 titleColor: 'white',
                 callbacks: {
                   label: function(item){
@@ -74,6 +87,7 @@ function showBubbleChart(originalData){
                 
               },
             legend: {
+              display:false,
                 labels: {
                   
                     color: "white",
@@ -89,8 +103,8 @@ function showBubbleChart(originalData){
             scales: {
                 x: {
                   grid: {
-                    color: 'red',
-                    borderColor: 'green'
+                    color: 'gray',
+                    // borderColor: 'green'
                   },
                   offset: true,
                   ticks:{
@@ -112,11 +126,10 @@ function showBubbleChart(originalData){
                     }
                 },
                 y: {
-                  offset: true,
-                  grid: {
-                    color: 'red',
-                    borderColor: 'green'
-                  },
+                  offset: false,
+                  // grid: {
+                  //   color: 'grey',
+                  // },
                   ticks:{
                     color:'white',
                     
@@ -198,6 +211,7 @@ function showBarChart(originalData){
             
           
             plugins: {
+              
                 deferred: {
                 xOffset: 150,   // defer until 150px of the canvas width are inside the viewport
                 yOffset: '50%', // defer until 50% of the canvas height are inside the viewport
@@ -229,6 +243,7 @@ function showBarChart(originalData){
                 
               },
             legend: {
+              display: false,
                 labels: {
                   
                     color: "white",
