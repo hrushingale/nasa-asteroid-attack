@@ -36,7 +36,7 @@ function showBubbleChart(originalData){
   
 
   const data = originalData.map(function(element){
-    return {x: element.name, y: element.maxDiameter, r:element.maxDiameter*100};
+    return {x: element.name, y: element.maxDiameter, r:element.maxDiameter*50};
   });
                                 
 // console.log(data);
@@ -464,7 +464,7 @@ const animation = {
   });
   // time=time.sort((a,b)=>a-b);
   console.log(time);
-  console.log(data);
+  // console.log(data);
   const lineChart = new Chart(context, {
         type: 'line',
       
@@ -503,9 +503,8 @@ const animation = {
                 titleColor: 'white',
                 callbacks: {
                   label: function(item){
-                    var num=item;
-                    var decimalpart=num%1;
-                   return decimalpart;
+                    var num=item.raw%1;
+                    return String(Math.floor(item.raw)).padStart(2,'0')+':'+String(Math.ceil(num*60)).padStart(2,'0');
                   },
               },
                 
