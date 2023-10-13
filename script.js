@@ -553,9 +553,9 @@ const animation = {
                 },
                 y: {
                   offset: true,
-                  grid: {
-                    color: 'gray',
-                  },
+                  // grid: {
+                  //   color: 'gray',
+                  // },
                   ticks:{
                     color:'white',
                     
@@ -570,7 +570,7 @@ const animation = {
                     title: {
                       color:'white',
                         display: true,
-                        text: 'Time (miles)',
+                        text: 'Time (24-hr)',
                         font: {
                           size: 14,
                         family: 'Gabarito'

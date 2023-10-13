@@ -265,17 +265,23 @@ body {
     display:flex;
     justify-content:space-between;
     padding: 30px;
-  font-family: 'Bebas-Neue', sans-serif;
 }
 #timings li{
   color:white;
   list-style-type: none;
   display: inline-block;
   text-align: center;
+
 }
 #timings p{
   color:#ffd700;
   size: 24px;
+
+
+}
+#timings li p{
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 25px;
 }
 .abstract{
   width:50%;
