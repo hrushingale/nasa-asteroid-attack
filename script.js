@@ -8,6 +8,16 @@ function showDataInConsole(data){
 
 const Chart = window.Chart;
 
+function formatAMPM(date) {
+  var hours = date.getHours();
+  var minutes = date.getMinutes();
+  var ampm = hours >= 12 ? 'pm' : 'am';
+  hours = hours % 12;
+  hours = hours ? hours : 12; // the hour '0' should be '12'
+  minutes = minutes < 10 ? '0'+minutes : minutes;
+  var strTime = hours + ':' + minutes + ' ' + ampm;
+  return strTime;
+}
 
 function injectHTML(list) {
   console.log('fired injectHTML');
@@ -16,7 +26,7 @@ function injectHTML(list) {
   list.forEach((item) => {
     let d=new Date(0);
     d.setUTCSeconds(item.y);
-    const str = `<li>${item.x}<br><p> ${String(d.getHours()).padStart(2,'0')} ${String(d.getMinutes()).padStart(2,'0')}</p> </li>`;
+    const str = `<li>${item.x}<br><p> ${formatAMPM(d)}</p> </li>`;
     target.innerHTML += str;
   });
   
@@ -188,6 +198,11 @@ function showBarChart(originalData){
             
           
             plugins: {
+                       deferred: {
+                xOffset: 150,   // defer until 150px of the canvas width are inside the viewport
+                yOffset: '50%', // defer until 50% of the canvas height are inside the viewport
+                delay: 500      // delay of 500 ms after the canvas is considered inside the viewport
+              },
               tooltip:{
                 backgroundColor: '#000000',
                 titleFont: 'Gabarito',
