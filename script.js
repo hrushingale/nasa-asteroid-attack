@@ -126,7 +126,7 @@ function showBubbleChart(originalData){
                     }
                 },
                 y: {
-                  offset: false,
+                  offset: true,
                   // grid: {
                   //   color: 'grey',
                   // },
