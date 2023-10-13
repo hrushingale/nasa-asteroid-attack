@@ -192,10 +192,10 @@ END Glitch hello-app default styles
 
 p{
   color:#ffffff;
-  font-size: 40px;
+  font-size: 24px;
   
     word-wrap: break-word;
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: 'Gabarito', sans-serif;
 }
 body {
   margin: 0px;
@@ -206,6 +206,17 @@ body {
   font-family: 'Bebas Neue', sans-serif;
   justify-content:center;
   background-color: var(--color-bg);
+}
+#intro{
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: row;
+  text-align:center;
+  width: 100%;
+}
+#todayData{
+  color: #ffd700
 }
 #diameter{
   padding:20px;
