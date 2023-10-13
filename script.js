@@ -598,8 +598,10 @@ async function mainEvent(){
   var dd = String(today.getDate()).padStart(2, '0');
   var mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
   var yyyy = String(today.getFullYear());
-  console.log("Date:"+ yyyy+'-'+mm+"-"+dd);
   const START_DATE=yyyy+'-'+mm+"-"+dd;
+  const dateDisplay = document.querySelector("#todayData");
+  dateDisplay.innerHTML = today.toLocaleString('default');
+  console.log("Date:"+ yyyy+'-'+mm+"-"+dd);
   const apiUrl=`https://api.nasa.gov/neo/rest/v1/feed?start_date=${START_DATE}&end_date=${START_DATE}&api_key=${API_KEY}`;
   const results=await fetch(apiUrl);
   const arrayFromJson=await results.json();
