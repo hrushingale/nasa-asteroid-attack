@@ -359,8 +359,21 @@ function showPolarAreaChart(originalData){
           
             plugins: {
               tooltip:{
-                backgroundColor: '#000000',
-                titleFont: 'Gabarito',
+                                 backgroundColor: '#000000',
+                displayColors: false,
+                borderColor: '#ffd700',
+                borderWidth: 2,
+                titleFont: {
+                 family: 'Gabarito',
+                  weight: 600,
+                },
+                
+                titleSpacing: 3,
+                bodyFont: {
+                  family: 'Gabarito',
+                  weight: 600,
+                },
+                bodyColor: '#ffd700',
                 titleColor: 'white',
                 callbacks: {
                   label: function(item){
@@ -452,7 +465,7 @@ const animation = {
             datasets: [{
                     cubicInterpolationMode: 'monotone',
                     tension: 0.1,
-                    borderColor: 'rgb(75, 192, 192)',
+                    borderColor: '#ffd700',
 
                     label: 'Incoming Time',
                     data: time,
@@ -463,8 +476,21 @@ const animation = {
           animations: animation,
             plugins: {
               tooltip:{
-                backgroundColor: '#000000',
-                titleFont: 'Gabarito',
+                                 backgroundColor: '#000000',
+                displayColors: false,
+                borderColor: '#ffd700',
+                borderWidth: 2,
+                titleFont: {
+                 family: 'Gabarito',
+                  weight: 600,
+                },
+                
+                titleSpacing: 3,
+                bodyFont: {
+                  family: 'Gabarito',
+                  weight: 600,
+                },
+                bodyColor: '#ffd700',
                 titleColor: 'white',
                 callbacks: {
                   label: function(item){
@@ -475,6 +501,7 @@ const animation = {
                 
               },
             legend: {
+              display: false,
                 labels: {
                   
                     color: "white",
@@ -491,10 +518,10 @@ const animation = {
     },
             scales: {
                 x: {
-                  grid: {
-                    color: 'red',
-                    borderColor: 'green'
-                  },
+                  // grid: {
+                  //   color: 'red',
+                  //   borderColor: 'green'
+                  // },
                   offset: true,
                   ticks:{
                     color:'white',
@@ -517,8 +544,7 @@ const animation = {
                 y: {
                   offset: true,
                   grid: {
-                    color: 'red',
-                    borderColor: 'green'
+                    color: 'gray',
                   },
                   ticks:{
                     color:'white',
