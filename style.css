@@ -235,6 +235,7 @@ body {
   justify-content:center;
   background-color: var(--color-bg);
 }
+
 #intro{
   align-items: center;
   justify-content: center;
@@ -284,6 +285,12 @@ body {
 
  
 }
+.graph{
+  position: relative;
+  display:flex;
+  width: 50%;
+  
+}
 
 
 
@@ -320,10 +327,7 @@ body {
   display:flex;
   flex-direction: column;
 }
-.graph{
-  width:50%;
-  display: flex;
-}
+
 
 /* Page structure */
 .wrapper {
@@ -406,6 +410,8 @@ input {
 }
 
 @media (max-width: 768px) {
+ 
+ 
      .navbar {
                  position:relative;   /*this the reason why*/
                 align-items: center;

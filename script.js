@@ -347,6 +347,8 @@ function showPolarAreaChart(originalData){
             }]
         },
         options: {
+          responsive: true,
+          maintainAspectRatio: false,
           r: {
             pointLabels: {
               display: true,
