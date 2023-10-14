@@ -285,10 +285,22 @@ body {
 
  
 }
+/* this works
 .graph{
   position: relative;
   display:flex;
-  width: 50%;
+  width: 100%;
+  
+}*/
+
+
+
+.graph{
+  position: relative;
+  display:flex;
+   width: 100%; /* Set the container's width to 100% of its parent's width */
+    max-width: 800px; /* Optionally, set a maximum width to limit the chart's size */
+    margin: 0 auto; 
   
 }
 

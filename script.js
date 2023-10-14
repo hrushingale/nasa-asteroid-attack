@@ -59,7 +59,8 @@ function showBubbleChart(originalData){
             }]
         },
         options: {
-          
+          responsive: true,
+          maintainAspectRatio: false,
             plugins: {
               tooltip:{
                  backgroundColor: '#000000',
@@ -190,6 +191,8 @@ function showBarChart(originalData){
             }]
         },
         options: {
+          responsive: true,
+          maintainAspectRatio: false,
           barPercentage: 1,
           // borderColor: 'white',
           // borderWidth: 2,
@@ -483,6 +486,8 @@ const animation = {
             }]
         },
         options: {
+          responsive: true,
+          maintainAspectRatio: false,
           pointRadius: 10,
           animations: animation,
             plugins: {
