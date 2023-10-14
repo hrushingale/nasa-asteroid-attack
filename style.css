@@ -298,9 +298,10 @@ body {
 .graph{
   position: relative;
   display:flex;
-   width: 100%; /* Set the container's width to 100% of its parent's width */
-    max-width: 600px; /* Optionally, set a maximum width to limit the chart's size */
-    margin: 0 auto; 
+   width: 100%; 
+    max-width: 600px; 
+  max-height:500px;
+  margin: 0 auto; 
   
 }
 
@@ -313,8 +314,8 @@ body {
     
     display:grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); /* Create flexible columns */
-    gap: 10px; /* Optional: Add gap between grid items */
-    max-width: 800px; /* Optional: Set a maximum width */
+    gap: 10px; 
+    max-width: 800px; 
     margin: 0 auto; 
     padding: 30px;
 }
