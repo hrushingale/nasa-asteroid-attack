@@ -299,7 +299,7 @@ body {
   position: relative;
   display:flex;
    width: 100%; /* Set the container's width to 100% of its parent's width */
-    max-width: 800px; /* Optionally, set a maximum width to limit the chart's size */
+    max-width: 600px; /* Optionally, set a maximum width to limit the chart's size */
     margin: 0 auto; 
   
 }
@@ -308,21 +308,26 @@ body {
 
 #timings{
    
-    width:100%;
-    display:flex;
-    justify-content:space-between;
+/*   position:relative;   */
+  width:100%;
+    
+    display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); /* Create flexible columns */
+    gap: 10px; /* Optional: Add gap between grid items */
+    max-width: 800px; /* Optional: Set a maximum width */
+    margin: 0 auto; 
     padding: 30px;
 }
 #timings li{
   color:white;
   list-style-type: none;
-  display: inline-block;
   text-align: center;
+ 
 
 }
 #timings p{
   color:#ffd700;
-  size: 24px;
+  size: 28px;
 
 
 }
@@ -422,8 +427,16 @@ input {
 }
 
 @media (max-width: 768px) {
- 
- 
+     .graph{
+      position: relative;
+      display:flex;
+       width: 100%; /* Set the container's width to 100% of its parent's width */
+        max-width: 600px; /* Optionally, set a maximum width to limit the chart's size */
+       max-height: 600px; 
+       margin: 0 auto; 
+
+    }
+
      .navbar {
                  position:relative;   /*this the reason why*/
                 align-items: center;
