@@ -427,6 +427,14 @@ input {
 }
 
 @media (max-width: 768px) {
+  .abstract{
+    width: 100%;
+  }
+  .abstract-right{
+    width: 100%;
+      padding-left: 0px;
+
+  }
      .graph{
       position: relative;
       display:flex;
