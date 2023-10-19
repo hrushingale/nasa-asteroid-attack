@@ -598,7 +598,13 @@ const animation = {
 
 async function mainEvent(){
 
-   
+   const trial="https://collectionapi.metmuseum.org/public/collection/v1/objects/2";
+  
+  const results1=await fetch(trial);
+    const arrayFromJson1=await results1.json();
+  console.table(arrayFromJson1);
+
+  console.table(trial);
   
   const API_KEY='q2xUGLYmDe9zrDTru4ZEbOng9keQpnoTqCG97WKk';
   const today=new Date();
